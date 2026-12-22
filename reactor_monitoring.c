@@ -1,7 +1,6 @@
 ﻿#define _CRT_SECURE_NO_WARNINGS
 #include "reactor_head.h"
 #include <math.h>
-#include <ctype.h>
 
 // Инициализируем глобальные переменные значениями из макросов
 double cur_q0 = Q0;
@@ -116,18 +115,19 @@ void process_stream(FILE* f)
     {
         rec++;
 
+        // Если строка пустая, пропускаем её сразу
+        if (line[0] == '\n' || line[0] == '\r' || line[0] == '\0')
+        {
+            continue;
+        }
+
         // Пытаемся прочитать число. Если там текст - ошибка
         if (sscanf(line, "%lf", &x) != 1 || !isfinite(x))
         {
-            // Если это просто пустая строка, просто пропускаем
-            if (line[0] == '\n' || line[0] == '\r')
-            {
-                continue;
-            }
             fprintf(stderr, "Запись #%02d: НЕКОРРЕКТНАЯ ЗАПИСЬ (пропущено)\n", rec);
             errors++;
-            continue; // Пропускаем эту строчку и идем к следующей
-        } 
+            continue;
+        }
 
         // Если calc_q вернула ошибку, значит X не подходит по диапазону
         if (calc_q(x, &q) == -1)
