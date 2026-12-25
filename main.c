@@ -81,7 +81,7 @@ int main()
             if (strcmp(filename, "-") == 0)
             {
                 file = stdin; // Перенаправляем чтение на стандартный ввод
-                printf("Чтение из консоли (нажмите Ctrl+Z и Enter для выхода):\n");
+                printf("Чтение из консоли:\n");
             }
             else
             {
